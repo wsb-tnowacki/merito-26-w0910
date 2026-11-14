@@ -12,7 +12,7 @@ class PostController extends Controller
      */
     public function index()
     {
-        //
+       return view('post.lista');
     }
 
     /**
@@ -20,7 +20,7 @@ class PostController extends Controller
      */
     public function create()
     {
-        //
+        return view('post.dodaj');
     }
 
     /**
@@ -28,7 +28,19 @@ class PostController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'tytul' => ['required', 'max:200','min:3'],
+            'autor' => 'required|max:100|min:2',
+            'email' => 'required|email:rfc,dns|min:5|max:200',
+            'tresc' => 'required|min:5'
+            ]);
+            $post = new Post();
+            $post->tytul = $request['tytul'];
+            $post->autor = request('autor');
+            $post->email = request('email');
+            $post->tresc = request('tresc'); 
+            $post->save(); 
+            return redirect()->route('post.index')->with('message', 'Dodano poprawnie posta');
     }
 
     /**
