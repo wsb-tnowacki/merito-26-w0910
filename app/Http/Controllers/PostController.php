@@ -12,8 +12,10 @@ class PostController extends Controller
      * Display a listing of the resource.
      */
     public function index()
-    {
-       return view('post.lista');
+    {   
+        // $posty = Post::all();
+        $posty = Post::paginate(8);
+        return view('post.lista',compact('posty'));
     }
 
     /**
@@ -35,12 +37,13 @@ class PostController extends Controller
             'email' => 'required|email:rfc,dns|min:5|max:200',
             'tresc' => 'required|min:5'
             ]); */
-        $post = new Post();
+        /* $post = new Post();
         $post->tytul = $request['tytul'];
         $post->autor = request('autor');
         $post->email = request('email');
         $post->tresc = request('tresc'); 
-        $post->save(); 
+        $post->save(); */ 
+        Post::create($request->all());
         return redirect()->route('post.index')->with('message', 'Dodano poprawnie posta');
     }
 
@@ -49,15 +52,15 @@ class PostController extends Controller
      */
     public function show(Post $post)
     {
-        //
+        return view('post.post', compact('post'));
     }
 
     /**
      * Show the form for editing the specified resource.
      */
     public function edit(Post $post)
-    {
-        //
+    {   
+        return view('post.edytuj', compact('post'));
     }
 
     /**
@@ -65,7 +68,8 @@ class PostController extends Controller
      */
     public function update(Request $request, Post $post)
     {
-        //
+        $post->update($request->all());
+        return redirect(route('post.index'))->with('message', 'Zmieniono pooprawnie post');
     }
 
     /**
@@ -73,6 +77,7 @@ class PostController extends Controller
      */
     public function destroy(Post $post)
     {
-        //
+        $post->delete();
+        return redirect(route('post.index'))->with('message', 'Usunięto pooprawnie post')->with('color','red');
     }
 }
