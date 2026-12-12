@@ -25,8 +25,8 @@ class PostStoreRequest extends FormRequest
         return [
             
             'tytul' => ['required', 'max:200','min:3'],
-            'autor' => 'required|max:100|min:2',
-            'email' => 'required|email:rfc,dns|min:5|max:200',
+            //'autor' => 'required|max:100|min:2',
+            //'email' => 'required|email:rfc,dns|min:5|max:200',
             'tresc' => 'required|min:5'
             
         ];
